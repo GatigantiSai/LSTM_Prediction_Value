@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Predict · Nextword{% endblock %}
+{% block content %}
+
+<div class="predict-shell">
+
+  <div class="predict-top">
+    <div>
+      <p class="eyebrow">Signed in as {{ username }}</p>
+      <h1 class="hero-title">What word comes next?</h1>
+      <p class="hero-sub">A tiny LSTM, trained on six sentences, guesses your next word.</p>
+    </div>
+    <a href="{{ url_for('logout') }}" class="btn btn-ghost">Log out</a>
+  </div>
+
+  <form method="POST" class="predict-form">
+    <input
+      type="text"
+      name="phrase"
+      class="phrase-input"
+      placeholder="type a phrase, e.g. this movie is very"
+      value="{{ submitted_text }}"
+      autocomplete="off"
+      autofocus
+    >
+    <button type="submit" class="btn btn-primary">Predict</button>
+  </form>
+
+  <div class="example-row">
+    <span>Try:</span>
+    {% for ex in examples %}
+      <button type="button" class="chip" data-phrase="{{ ex }}">{{ ex }}</button>
+    {% endfor %}
+  </div>
+
+  {% if result %}
+  <div class="receipt">
+    <div class="receipt-head">
+      <span>input</span>
+      <span class="receipt-input">&ldquo;{{ result.input }}&rdquo;</span>
+    </div>
+
+    <div class="receipt-word {% if result.probability >= 50 %}is-confident{% endif %}">
+      <span class="receipt-word-label">predicted next word</span>
+      <span class="receipt-word-value">{{ result.word }}</span>
+      <span class="receipt-word-prob">
+        {{ result.probability }}% confidence
+        {% if result.probability >= 50 %}<span class="badge">HIGH</span>{% endif %}
+      </span>
+    </div>
+
+    <div class="receipt-divider"></div>
+
+    <div class="receipt-list">
+      <span class="receipt-list-title">full probability ledger</span>
+      {% for word, prob in result.breakdown %}
+      <div class="receipt-row">
+        <span class="receipt-row-word">{{ word }}</span>
+        <span class="receipt-row-bar">
+          <span class="receipt-row-bar-fill" style="width: {{ prob }}%;"></span>
+        </span>
+        <span class="receipt-row-pct">{{ prob }}%</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+
+<script>
+  document.querySelectorAll(".chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      document.querySelector(".phrase-input").value = chip.dataset.phrase;
+    });
+  });
+</script>
+
+{% endblock %}

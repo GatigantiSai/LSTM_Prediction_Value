@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Log in · Nextword{% endblock %}
+{% block content %}
+
+<div class="auth-card">
+  <p class="eyebrow">Welcome back</p>
+  <h1 class="hero-title">Log in</h1>
+  <p class="hero-sub">Sign in to run the predictor.</p>
+
+  <form method="POST" class="stack">
+    <label class="field">
+      <span>Username</span>
+      <input type="text" name="username" autocomplete="username" required autofocus>
+    </label>
+    <label class="field">
+      <span>Password</span>
+      <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+    <button type="submit" class="btn btn-primary">Log in</button>
+  </form>
+
+  <p class="auth-switch">New here? <a href="{{ url_for('signup') }}">Create an account</a></p>
+</div>
+
+{% endblock %}
